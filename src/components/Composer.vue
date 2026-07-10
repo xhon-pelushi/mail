@@ -1616,6 +1616,8 @@ export default {
 			this.requestMdnVal = false
 			this.changeSignature = false
 			this.sendAtVal = 0
+			this.isAiGeneratedVal = false
+
 			this.toFieldTouched = false
 			this.setAlias()
 			this.initBody()
