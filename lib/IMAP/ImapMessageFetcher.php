@@ -22,6 +22,7 @@ use Horde_Mime_Exception;
 use Horde_Mime_Headers;
 use Horde_Mime_Part;
 use OCA\Mail\AddressList;
+use OCA\Mail\Db\LocalMessage;
 use OCA\Mail\Exception\ServiceException;
 use OCA\Mail\Exception\SmimeDecryptException;
 use OCA\Mail\IMAP\Charset\Converter;
@@ -545,7 +546,7 @@ class ImapMessageFetcher {
 		$dkimSignatureHeader = $parsedHeaders->getHeader('dkim-signature');
 		$this->hasDkimSignature = $dkimSignatureHeader !== null;
 
-		$aiGeneratedHeader = $parsedHeaders->getHeader('x-ai-generated');
+		$aiGeneratedHeader = $parsedHeaders->getHeader(LocalMessage::HEADER_AI_GENERATED);
 		$this->isAiGenerated = $aiGeneratedHeader !== null && trim($aiGeneratedHeader->value_single) === '1';
 
 		if ($this->runPhishingCheck) {

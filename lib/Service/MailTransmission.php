@@ -138,7 +138,7 @@ class MailTransmission implements IMailTransmission {
 		}
 
 		if ($localMessage->isAiGenerated()) {
-			$fccHeaders->addHeader('X-AI-Generated', '1');
+			$fccHeaders->addHeader(LocalMessage::HEADER_AI_GENERATED, '1');
 		}
 
 		// For SMTP delivery: strip Bcc so it never appears in the transmitted
@@ -241,6 +241,10 @@ class MailTransmission implements IMailTransmission {
 		$draftHeaders = $this->buildMimeHeaders($from, $to, $cc, $bcc, $message->getSubject());
 
 		$mail = new Horde_Mime_Mail();
+		$mail->addHeaders($headers);
+		if ($message->isAiGenerated()) {
+			$mail->addHeader(LocalMessage::HEADER_AI_GENERATED, '1');
+		}
 		if ($message->isHtml()) {
 			$mail->setHtmlBody($message->getBodyHtml());
 		} else {

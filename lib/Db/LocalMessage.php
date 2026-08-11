@@ -60,6 +60,8 @@ class LocalMessage extends Entity implements JsonSerializable {
 	public const TYPE_OUTGOING = 0;
 	public const TYPE_DRAFT = 1;
 
+	public const HEADER_AI_GENERATED = 'X-AI-Generated';
+
 	public const STATUS_RAW = 0;
 	public const STATUS_NO_SENT_MAILBOX = 1;
 	public const STATUS_SMIME_SIGN_NO_CERT_ID = 2;
@@ -200,7 +202,7 @@ class LocalMessage extends Entity implements JsonSerializable {
 			'status' => $this->getStatus(),
 			'raw' => $this->getRaw(),
 			'requestMdn' => $this->getRequestMdn(),
-			'isAiGenerated' => $this->isAiGenerated() === true,
+			'isAiGenerated' => $this->isAiGenerated(),
 		];
 	}
 

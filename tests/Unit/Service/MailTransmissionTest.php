@@ -398,6 +398,40 @@ class MailTransmissionTest extends TestCase {
 		$this->transmission->saveLocalDraft(new Account($mailAccount), $localMessage);
 	}
 
+	public function testSendLocalDraftWithAiGeneratedHeader(): void {
+		$mailAccount = new MailAccount();
+		$mailAccount->setId(10);
+		$mailAccount->setUserId('gunther');
+		$mailAccount->setName('Gunther');
+		$mailAccount->setEmail('gunther@stardewvalley-museum.com');
+		$mailAccount->setDraftsMailboxId(123);
+		$localMessage = new LocalMessage();
+		$localMessage->setType(LocalMessage::TYPE_DRAFT);
+		$localMessage->setAccountId($mailAccount->getId());
+		$localMessage->setSubject('subject');
+		$localMessage->setBodyHtml('message');
+		$localMessage->setHtml(true);
+		$localMessage->setAttachments([]);
+		$localMessage->setAiGenerated(true);
+		$to = Recipient::fromParams([
+			'email' => 'emily@stardewvalleypub.com',
+			'label' => 'Emily',
+			'type' => Recipient::TYPE_TO
+		]);
+		$localMessage->setRecipients([$to]);
+
+		$this->messageMapper->expects(self::once())
+			->method('save')
+			->with(
+				self::anything(),
+				self::anything(),
+				self::callback(static fn (string $raw) => str_contains($raw, LocalMessage::HEADER_AI_GENERATED . ': 1')),
+				self::anything(),
+			);
+
+		$this->transmission->saveLocalDraft(new Account($mailAccount), $localMessage);
+	}
+
 	public function testCreateDraftsMailboxAndSave(): void {
 		$mailAccount = new MailAccount();
 		$mailAccount->setId(10);

@@ -121,6 +121,8 @@ class Message extends Entity implements JsonSerializable {
 	protected $mentionsMe = false;
 	protected ?string $remoteId = null;
 
+	protected ?string $remoteId = null;
+
 	/**
 	 * @var bool|null
 	 */
