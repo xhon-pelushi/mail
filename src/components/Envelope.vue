@@ -1170,7 +1170,6 @@ export default {
 					data: {
 						...this.data,
 						draftId: this.data.databaseId,
-						isAiGenerated: this.data.aiGenerated ?? false,
 					},
 					templateMessageId: this.data.databaseId,
 				})
