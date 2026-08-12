@@ -85,7 +85,7 @@ class Version5007Date20260108124422 extends SimpleMigrationStep {
 	/**
 	 * @param Table|ITable $accountsTable
 	 * @param Table|ITable $mailboxesTable
-	 * @param string $mailboxType
+	 * @param non-empty-lowercase-string $mailboxType
 	 * @return void
 	 */
 	private function addMailboxKey(Table|ITable $accountsTable, Table|ITable $mailboxesTable, string $mailboxType): void {
