@@ -107,10 +107,6 @@ use OCP\AppFramework\Db\Entity;
  * @method void setClassificationEnabled(bool $classificationEnabled)
  * @method bool getImipCreate()
  * @method void setImipCreate(bool $value)
- * @method string getProtocol()
- * @method void setProtocol(string $protocol)
- * @method string|null getPath()
- * @method void setPath(?string $path)
  */
 class MailAccount extends Entity {
 	public const PROTOCOL_IMAP = 'imap';
