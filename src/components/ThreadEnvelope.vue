@@ -1226,7 +1226,7 @@ export default {
 		margin-inline-start: calc(var(--default-grid-baseline) * 3);
 		display: flex;
 		align-items: center;
-		gap: 6px;
+		gap: calc(var(--default-grid-baseline) * 1.5);
 		min-width: 0;
 
 		&--expanded {
@@ -1356,7 +1356,7 @@ export default {
 				margin-inline-start: auto;
 				display: flex;
 				align-items: center;
-				gap: 4px;
+				gap: var(--default-grid-baseline);
 			}
 
 			&__avatar {
