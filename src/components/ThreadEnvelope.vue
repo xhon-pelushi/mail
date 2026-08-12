@@ -1528,7 +1528,7 @@ export default {
 	.ai-generated-label {
 		display: flex;
 		align-items: center;
-		gap: 4px;
+		gap: var(--default-grid-baseline);
 		opacity: 0.8;
 	}
 </style>
