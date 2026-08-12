@@ -43,12 +43,12 @@ class Version5006Date20251015082003 extends SimpleMigrationStep {
 		 * @see \OCA\Mail\Migration\Version5006Date20250927130132::changeSchema
 		 */
 		$mailboxesTable = $schema->getTable('mail_mailboxes');
-		if (!$mailboxesTable->hasIndex('UNIQ_45754FF89B6B5FBA5E237E06')) {
+		if (!$mailboxesTable->hasIndex('uniq_45754ff89b6b5fba5e237e06')) {
 			// Nothing to do
 			return null;
 		}
 
-		$mailboxesTable->dropIndex('UNIQ_45754FF89B6B5FBA5E237E06');
+		$mailboxesTable->dropIndex('uniq_45754ff89b6b5fba5e237e06');
 
 		return $schema;
 	}
