@@ -239,12 +239,11 @@ class MailTransmission implements IMailTransmission {
 		}
 
 		$draftHeaders = $this->buildMimeHeaders($from, $to, $cc, $bcc, $message->getSubject());
+		if ($message->isAiGenerated()) {
+			$draftHeaders->addHeader(LocalMessage::HEADER_AI_GENERATED, '1');
+		}
 
 		$mail = new Horde_Mime_Mail();
-		$mail->addHeaders($headers);
-		if ($message->isAiGenerated()) {
-			$mail->addHeader(LocalMessage::HEADER_AI_GENERATED, '1');
-		}
 		if ($message->isHtml()) {
 			$mail->setHtmlBody($message->getBodyHtml());
 		} else {
